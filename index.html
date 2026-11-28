@@ -93,7 +93,7 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
     background: #f4ecf0;
     padding: 4px;
@@ -290,6 +290,96 @@
     text-align: center;
     min-height: 18px;
   }
+  /* ── 식단·운동 탭 ── */
+  .tag.mint {
+    background: var(--mint);
+    color: #1f745b;
+  }
+  .diet-hero {
+    background: linear-gradient(135deg, #fdf1f7 0%, #f7fcf9 55%, #eefaf5 100%);
+  }
+  .diet-log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .diet-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    background: #fff;
+  }
+  .diet-card.sample {
+    border-style: dashed;
+    border-color: #e2d2db;
+    background: #fdfafb;
+    opacity: 0.72;
+  }
+  .diet-date {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 7px;
+  }
+  .diet-kcal {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--pink);
+    color: #9e3f66;
+  }
+  .meal-row {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    padding: 5px 0;
+    border-top: 1px dashed #f2e9ee;
+  }
+  .meal-row:first-of-type {
+    border-top: 0;
+  }
+  .meal-label {
+    flex: 0 0 40px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #b27b98;
+    padding-top: 1px;
+  }
+  .meal-menu {
+    flex: 1;
+    color: var(--ink);
+  }
+  .diet-block {
+    display: flex;
+    gap: 8px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid #f4edf1;
+    font-size: 13px;
+  }
+  .diet-note {
+    margin-top: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #eefaf5;
+    color: #237e64;
+    font-size: 12.5px;
+  }
+  .diet-empty {
+    text-align: center;
+    padding: 20px 16px;
+    border: 1px dashed #e6d6df;
+    border-radius: 14px;
+    background: #fdfafb;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
 </style>
 </head>
 <body>
@@ -299,7 +389,7 @@
       <div class="logo">ㅎ</div>
       <div>
         <h1>Hyeonji Office</h1>
-        <p>피클이 본부 · 4개 파트 가동 중</p>
+        <p>피클이 본부 · 5개 파트 가동 중</p>
       </div>
     </div>
     <div class="live-pill"><span class="live-dot"></span>LIVE</div>
@@ -307,22 +397,21 @@
 
   <nav class="tabs">
     <button class="tab-btn active" onclick="switchTab('office', this)">오피스</button>
-    <button class="tab-btn" onclick="switchTab('meeting', this)">회의실</button>
-    <button class="tab-btn" onclick="switchTab('studio', this)">작업실</button>
-    <button class="tab-btn" onclick="switchTab('status', this)">현황</button>
+    <button class="tab-btn" onclick="switchTab('insta-travel', this)">인스타·여행</button>
+    <button class="tab-btn" onclick="switchTab('diet', this)">식단·운동</button>
     <button class="tab-btn" onclick="switchTab('memo', this)">메모</button>
   </nav>
 
   <section id="view-office" class="view active">
     <div class="hero-card">
       <span class="tag">Workspace</span>
-      <h2>현지 님, 4개 파트가 대기 중이에요</h2>
+      <h2>현지 님, 5개 파트가 대기 중이에요</h2>
       <p>오피스 맵에서 담당자 배지를 탭하면 최신 진행 현황을 바로 볼 수 있어요.</p>
     </div>
 
     <div class="chips">
       <button id="motionBtn" class="chip on" onclick="toggleMotion()">✨ 모션 ON</button>
-      <span class="chip mint">가동 4파트</span>
+      <span class="chip mint">가동 5파트</span>
       <span class="chip">피클이 본부</span>
     </div>
 
@@ -332,37 +421,54 @@
       <button class="pin" style="left:49%;top:53%;" onclick="selectDept('travel', this)"><span class="dot"></span>여행·취소표</button>
       <button class="pin" style="left:48%;top:80%;" onclick="selectDept('shop', this)"><span class="dot"></span>쇼핑·체험단</button>
       <button class="pin" style="left:77%;top:72%;" onclick="selectDept('schedule', this)"><span class="dot"></span>일정·알림</button>
-      <button class="pin" style="left:72%;top:41%;" onclick="selectDept('lounge', this)"><span class="dot"></span>라운지</button>
+      <button class="pin" style="left:72%;top:41%;" onclick="selectDept('diet', this)"><span class="dot"></span>식단·운동</button>
     </div>
 
     <div id="deptDetail" class="panel"></div>
   </section>
 
-  <section id="view-meeting" class="view">
+  <section id="view-insta-travel" class="view">
+    <div class="hero-card">
+      <span class="tag">Insta · Travel</span>
+      <h2>인스타와 여행, 한 화면에 모았어요</h2>
+      <p>릴스 작업과 여행·취소표 일정을 겹치지 않게 한 화면에 모았어요. 쇼핑·체험단은 오피스 맵 핀에서 확인해요.</p>
+    </div>
+
     <div class="panel">
-      <div class="panel-head"><h3 class="panel-title">💬 최근 결정 안건</h3><span class="badge">회의실</span></div>
-      <div class="item"><strong>11/29(일) 망원동 코스 &amp; 릴스 콘티</strong><span>12:00 닷트 → 13:30 오시(협찬) → 프레젠트모먼트 → 머랭롤 카페 · 오전 11:30 콘티 알림 예약 완료</span></div>
-      <div class="item"><strong>12/5 평창 라플란드 G4 유지</strong><span>KTX 확보 완료 · 12/25 리뉴얼(G1·G3·G4·G6) 2시간 간격 취소표 감시 가동 중</span></div>
-      <div class="item"><strong>인스타 새 지역 아이디어 후보</strong><span>분천 산타마을 당일치기(12/19 개장 예정) · 대전 유천 신상 료칸 · 익산 서재호텔</span></div>
+      <div class="panel-head"><h3 class="panel-title">🎬 인스타·릴스</h3><span class="badge">다음 촬영 11/29</span></div>
+      <div class="item"><strong>11/29(일) 망원동 첫 협찬(오시) + 코스 릴스</strong><span>12:00 닷트 → 13:30 오시 망원본점 → 프레젠트모먼트 → 머랭롤 · 오전 11:30 콘티 알림 예약 완료</span></div>
+      <div class="item"><strong>대흥역 3곳 코스 릴스</strong><span>2.4만 뷰 · 시간표 라벨 + 손 액션 레퍼런스 검증 완료</span></div>
+      <div class="item"><strong>수원 행궁동 파일럿 릴스</strong><span>9,044뷰 · 파일럿 유지 확정 (롱플레이어 단독 캐러셀 업로드 대기)</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3 class="panel-title">✈️ 여행·일정</h3><span class="badge">취소표 감시 중</span></div>
+      <div class="item"><strong>12/5 평창 라플란드 G4 유지</strong><span>12/25 리뉴얼(G1·G3·G4·G6) 2시간 간격 취소표 감시 중</span></div>
+      <div class="item"><strong>12/6(일) 15:00 모네 전시</strong><span>문화 일정 · 전시 관람</span></div>
+      <div class="item"><strong>12/9(수) 네이버 무료취소 마감</strong><span>친구 4인 모임 라플란드 G5 무료취소 마지막 날 (09:00 알림 예정)</span></div>
+      <div class="item"><strong>12/12~13 무주 티롤호텔</strong><span>트윈 슬로프뷰 요청 완료 · 11/29(일) 16:55 덕유산 곤돌라 오픈 알림</span></div>
+      <div class="item"><strong>12/15(화) 라플란드 크리스마스 무료취소 마감</strong><span>12/25 성탄절 G2 예약 무료취소 마지막 날 (09:00 알림 예정)</span></div>
+      <div class="item"><strong>12/20(일) 11:00 레스케이프 티 살롱</strong><span>문화 일정 · 티 살롱 예약</span></div>
+      <div class="item"><strong>새 지역 후보</strong><span>분천 산타마을 당일치기(12/19 개장 예정) · 대전 유천 료칸 · 익산 서재호텔</span></div>
     </div>
   </section>
 
-  <section id="view-studio" class="view">
-    <div class="panel">
-      <div class="panel-head"><h3 class="panel-title">🎬 인스타 릴스 작업실</h3><span class="badge">목표 1만</span></div>
-      <div class="item"><strong>대흥역 3곳 코스 릴스</strong><span>2.4만 뷰 달성 · 시간표 라벨·손 액션 레퍼런스</span></div>
-      <div class="item"><strong>수원 행궁동 파일럿 릴스</strong><span>9,044뷰 돌파 · 피드 유지 확정 (롱플레이어 단독 캐러셀 대기)</span></div>
-      <div class="item"><strong>11/29 망원동 릴스 준비</strong><span>@meemee.arch 감도 (넓은 공간 풀샷 + 작은 2단 자막 + 도보 동선 본문)</span></div>
+  <section id="view-diet" class="view">
+    <div class="hero-card diet-hero">
+      <span class="tag mint">Diet · Workout</span>
+      <h2>건강한 감량 · 무릎 부담 없는 루틴 &amp; 균형 식단</h2>
+      <p>오늘 드신 것과 운동을 알려주시면 피클이가 칼로리·영양 피드백과 함께 매일 업데이트해 드려요!</p>
     </div>
-  </section>
 
-  <section id="view-status" class="view">
+    <div class="chips">
+      <span class="chip mint">무릎 부담 없는 운동</span>
+      <span class="chip">균형 식단</span>
+      <span class="chip">매일 기록</span>
+    </div>
+
     <div class="panel">
-      <div class="panel-head"><h3 class="panel-title">📊 전체 파트 현황</h3><span class="badge">4파트 가동</span></div>
-      <div class="item"><strong>1. 인스타·릴스 파트</strong><span>11/29 망원동 첫 협찬(오시) + 코스 릴스 촬영 대기</span></div>
-      <div class="item"><strong>2. 여행·취소표 파트</strong><span>12/25 라플란드 2시간 감시 · 12/12 무주 티롤호텔(11/29 16:55 곤돌라 오픈)</span></div>
-      <div class="item"><strong>3. 쇼핑·체험단 파트</strong><span>지그재그 체험단 64건(매일 10:30 자동 신청) · 어베인 무스탕 수령 대기</span></div>
-      <div class="item"><strong>4. 일정·알림 파트</strong><span>11/29 망원동 콘티 알림 · 12/6 모네 · 12/9 네이버 무료취소 · 12/15 라플란드 무료취소 마감 알림 · 12/20 레스케이프 티 살롱</span></div>
+      <div class="panel-head"><h3 class="panel-title">🗓️ 날짜별 기록</h3><span class="badge" id="dietBadge">기록 대기</span></div>
+      <div id="dietLog" class="diet-log"></div>
     </div>
   </section>
 
@@ -400,8 +506,8 @@
       title: "🐻 쇼핑·체험단 파트",
       badge: "매일 10:30",
       items: [
-        ["지그재그 체험단 자동 신청", "누적 64건 신청 · 11/28(토) 09:05 목걸이 · 13:05 헤어밴드 발표 대기"],
-        ["겨울 아우터 & 코디", "가내스라 스웨이드 수령 만족 · 어베인 무스탕 수령 후 핏 확인 예정"],
+        ["지그재그 체험단 자동 신청", "누적 67건 신청 · 매일 10:30 자동 신청 · 11/28(토) 09:05 목걸이 · 13:05 헤어밴드 발표 대기"],
+        ["겨울 아우터 & 코디", "가내스라 스웨이드 수령 만족 · 어베인 무스탕 배송준비중"],
         ["11/29 망원동 착장 후보", "진회색 일반 스타킹 구매 완료 · 네이비 모직 원피스 vs 연청 바지"]
       ]
     },
@@ -415,12 +521,13 @@
         ["12월 문화 일정", "12/6(일) 15:00 모네 전시 · 12/20(일) 11:00 레스케이프 티 살롱"]
       ]
     },
-    lounge: {
-      title: "🛋️ 현지 님 라운지",
-      badge: "휴식 공간",
+    diet: {
+      title: "🥗 식단·운동 파트",
+      badge: "매일 기록",
       items: [
-        ["루틴 & 리마인드", "매일 22:30 영어 프리토킹 · 23:30 다정 취침 알림 · 00:00 최후통첩"],
-        ["오늘의 한마디", "일요일 망원동 촬영은 컷당 속으로 5초 세기만 기억하세요!"]
+        ["건강한 감량 루틴", "무릎 부담 없는 유산소 + 하체에 무리 없는 근력 · 균형 식단 기준"],
+        ["오늘 기록", "드신 것과 운동을 알려주시면 칼로리·영양 피드백과 함께 업데이트해 드려요"],
+        ["날짜별 기록", "‘식단·운동’ 탭에서 날짜별 카드로 쌓여요"]
       ]
     }
   };
@@ -462,6 +569,58 @@
   }
 
   document.getElementById("memoInput").value = localStorage.getItem("hyeonji_office_memo") || "";
+
+  // ── 식단·운동 기록 ──────────────────────────────────────────────
+  // 날짜별 기록은 아래 배열에 객체를 하나씩 추가하면 화면에 자동으로 그려져요.
+  // { date: "11/29(일)", kcal: "약 1,450kcal",
+  //   meals: [["아침", "그릭요거트 + 바나나"], ["점심", "닭가슴살 샐러드"], ["저녁", "현미밥 + 된장국"], ["간식", "아몬드 한 줌"]],
+  //   workout: "실내 자전거 20분 + 무릎 스트레칭 10분",
+  //   note: "피클이 코멘트" }
+  const DIET_LOG = [];
+
+  const DIET_SAMPLE = {
+    date: "예시 — 이렇게 기록돼요",
+    kcal: "약 1,450kcal",
+    meals: [
+      ["아침", "그릭요거트 + 바나나 반 개"],
+      ["점심", "닭가슴살 샐러드 + 현미밥 반 공기"],
+      ["저녁", "두부구이 + 채소무침 + 된장국"],
+      ["간식", "아몬드 한 줌"]
+    ],
+    workout: "실내 자전거 20분 + 무릎 스트레칭 10분",
+    note: "단백질은 충분해요. 저녁 국물만 조금 줄이면 더 좋아요!"
+  };
+
+  function dietCard(d, isSample) {
+    const rows = d.meals.map(([label, menu]) =>
+      `<div class="meal-row"><span class="meal-label">${label}</span><span class="meal-menu">${menu}</span></div>`
+    ).join("");
+    return `
+      <div class="diet-card${isSample ? " sample" : ""}">
+        <div class="diet-date"><span>${d.date}</span><span class="diet-kcal">${d.kcal}</span></div>
+        ${rows}
+        <div class="diet-block"><span class="meal-label">운동</span><span class="meal-menu">${d.workout}</span></div>
+        ${d.note ? `<div class="diet-note">💬 ${d.note}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderDiet() {
+    const box = document.getElementById("dietLog");
+    const badge = document.getElementById("dietBadge");
+    if (!DIET_LOG.length) {
+      badge.textContent = "기록 대기";
+      box.innerHTML = `
+        <div class="diet-empty">아직 기록이 없어요.<br>오늘 드신 것과 운동을 알려주시면 날짜별 카드가 여기에 차곡차곡 쌓여요.</div>
+        ${dietCard(DIET_SAMPLE, true)}
+      `;
+      return;
+    }
+    badge.textContent = DIET_LOG.length + "일 기록";
+    box.innerHTML = DIET_LOG.map(d => dietCard(d, false)).join("");
+  }
+
+  renderDiet();
   selectDept("insta", document.querySelector(".pin"));
 </script>
 </body>
